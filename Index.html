@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kimia Alkana - Belajar Interaktif</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #172033;
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #101a3a;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #5ee7ff;
+}
+
+/* HERO */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #101a3a, #164e63);
+    color: white;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 8vw, 80px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #5ee7ff;
+}
+
+.hero p {
+    font-size: 18px;
+    opacity: .9;
+}
+
+.formula {
+    display: inline-block;
+    margin: 25px 0;
+    padding: 15px 30px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.12);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: #5ee7ff;
+    color: #101a3a;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 8px;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+/* SECTION */
+section {
+    padding: 70px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 35px;
+    color: #101a3a;
+}
+
+.section-title p {
+    color: #64748b;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    color: #164e63;
+}
+
+.icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+/* FORMULA BOX */
+.formula-box {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+    background: #101a3a;
+    color: white;
+    padding: 35px;
+    border-radius: 20px;
+}
+
+.big-formula {
+    font-size: 42px;
+    font-weight: bold;
+    color: #5ee7ff;
+    margin: 15px;
+}
+
+/* TABLE */
+.table-container {
+    overflow-x: auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.07);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th {
+    background: #101a3a;
+    color: white;
+}
+
+th, td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+/* REACTION */
+.reaction {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+}
+
+.equation {
+    background: #eefaff;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* QUIZ */
+.quiz {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+}
+
+.question {
+    margin-bottom: 25px;
+}
+
+.question h3 {
+    margin-bottom: 12px;
+}
+
+.option {
+    display: block;
+    padding: 12px;
+    margin: 8px 0;
+    background: #f1f5f9;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #dff8ff;
+}
+
+.quiz button {
+    border: none;
+    cursor: pointer;
+    background: #101a3a;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+#hasil {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* FOOTER */
+footer {
+    background: #101a3a;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+@media(max-width: 700px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav ul {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    section {
+        padding: 50px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">⚗️ Kimia Alkana</div>
+
+    <ul>
+        <li><a href="#pengertian">Pengertian</a></li>
+        <li><a href="#rumus">Rumus</a></li>
+        <li><a href="#tabel">Tabel</a></li>
+        <li><a href="#reaksi">Reaksi</a></li>
+        <li><a href="#kuis">Kuis</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="hero-content">
+        <h1>Belajar <span>alkana bersama rizky</h1>
+
+        <p>
+            Website pembelajaran Kimia untuk memahami hidrokarbon jenuh
+            dengan cara yang sederhana dan interaktif.
+        </p>
+
+        <div class="formula">
+            CₙH₂ₙ₊₂
+        </div>
+
+        <br>
+
+        <a href="#pengertian" class="btn">
+            Mulai Belajar
+        </a>
+
+        <a href="#kuis" class="btn">
+            🎯 Kerjakan Kuis
+        </a>
+    </div>
+</header>
+
+
+<!-- PENGERTIAN -->
+<section id="pengertian">
+
+    <div class="section-title">
+        <h2>📚 Apa Itu Alkana?</h2>
+        <p>Mengenal dasar-dasar senyawa alkana</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🧪</div>
+            <h3>Pengertian</h3>
+
+            <p>
+                Alkana adalah hidrokarbon yang hanya memiliki ikatan
+                tunggal antara atom karbon dan hidrogen.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔗</div>
+            <h3>Ikatan</h3>
+
+            <p>
+                Semua ikatan karbon-karbon pada alkana merupakan
+                ikatan kovalen tunggal.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚛️</div>
+            <h3>Hidrokarbon Jenuh</h3>
+
+            <p>
+                Alkana disebut hidrokarbon jenuh karena setiap atom
+                karbon telah berikatan dengan jumlah atom maksimum.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RUMUS -->
+<section id="rumus">
+
+    <div class="section-title">
+        <h2>🧮 Rumus Umum Alkana</h2>
+        <p>Hubungan jumlah atom karbon dan hidrogen</p>
+    </div>
+
+    <div class="formula-box">
+
+        <p>Rumus umum alkana adalah:</p>
+
+        <div class="big-formula">
+            CₙH₂ₙ₊₂
+        </div>
+
+        <p>
+            n = jumlah atom karbon
+        </p>
+
+        <br>
+
+        <p>
+            Contoh:
+        </p>
+
+        <p>
+            Jika n = 3:
+        </p>
+
+        <div class="big-formula">
+            C₃H₈
+        </div>
+
+        <p>
+            Senyawa tersebut adalah propana.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- TABEL ALKANA -->
+<section id="tabel">
+
+    <div class="section-title">
+        <h2>📋 Deret Homolog Alkana</h2>
+        <p>Nama, rumus molekul, dan jumlah atom karbon</p>
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>Rumus</th>
+                    <th>Jumlah C</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>1</td>
+                    <td>Metana</td>
+                    <td>CH₄</td>
+                    <td>1</td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Etana</td>
+                    <td>C₂H₆</td>
+                    <td>2</td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Propana</td>
+                    <td>C₃H₈</td>
+                    <td>3</td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>Butana</td>
+                    <td>C₄H₁₀</td>
+                    <td>4</td>
+                </tr>
+
+                <tr>
+                    <td>5</td>
+                    <td>Pentana</td>
+                    <td>C₅H₁₂</td>
+                    <td>5</td>
+                </tr>
+
+                <tr>
+                    <td>6</td>
+                    <td>Heksana</td>
+                    <td>C₆H₁₄</td>
+                    <td>6</td>
+                </tr>
+
+                <tr>
+                    <td>7</td>
+                    <td>Heptana</td>
+                    <td>C₇H₁₆</td>
+                    <td>7</td>
+                </tr>
+
+                <tr>
+                    <td>8</td>
+                    <td>Oktana</td>
+                    <td>C₈H₁₈</td>
+                    <td>8</td>
+                </tr>
+
+                <tr>
+                    <td>9</td>
+                    <td>Nonana</td>
+                    <td>C₉H₂₀</td>
+                    <td>9</td>
+                </tr>
+
+                <tr>
+                    <td>10</td>
+                    <td>Dekana</td>
+                    <td>C₁₀H₂₂</td>
+                    <td>10</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- SIFAT -->
+<section>
+
+    <div class="section-title">
+        <h2>🔬 Sifat-Sifat Alkana</h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🔥 Mudah Terbakar</h3>
+            <p>
+                Alkana dapat mengalami pembakaran dan menghasilkan
+                energi panas.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>💧 Tidak Larut dalam Air</h3>
+            <p>
+                Alkana bersifat nonpolar sehingga umumnya tidak larut
+                dalam air yang bersifat polar.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📈 Titik Didih</h3>
+            <p>
+                Secara umum, titik didih alkana meningkat seiring
+                bertambahnya jumlah atom karbon.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>⚛️ Ikatan Tunggal</h3>
+            <p>
+                Alkana hanya memiliki ikatan tunggal C–C dan C–H.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- REAKSI -->
+<section id="reaksi">
+
+    <div class="section-title">
+        <h2>🔥 Reaksi Pembakaran Alkana</h2>
+        <p>Reaksi alkana dengan oksigen</p>
+    </div>
+
+    <div class="reaction">
+
+        <p>
+            Pembakaran sempurna alkana menghasilkan karbon dioksida
+            dan air.
+        </p>
+
+        <div class="equation">
+            Alkana + O₂ → CO₂ + H₂O
+        </div>
+
+        <h3>Contoh: pembakaran metana</h3>
+
+        <div class="equation">
+            CH₄ + 2O₂ → CO₂ + 2H₂O
+        </div>
+
+        <p>
+            Reaksi tersebut merupakan pembakaran sempurna karena
+            menghasilkan CO₂ dan H₂O.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- TATA NAMA -->
+<section>
+
+    <div class="section-title">
+        <h2>📝 Dasar Tata Nama Alkana</h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>1. Tentukan rantai utama</h3>
+            <p>
+                Pilih rantai karbon terpanjang sebagai rantai utama.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>2. Beri nomor</h3>
+            <p>
+                Berikan nomor dari ujung yang menghasilkan nomor
+                substituen paling kecil.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>3. Tentukan substituen</h3>
+            <p>
+                Identifikasi gugus alkil seperti metil (–CH₃)
+                dan etil (–C₂H₅).
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>4. Susun nama</h3>
+            <p>
+                Gabungkan nomor, nama substituen, dan nama rantai
+                utama sesuai aturan IUPAC.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTOH SOAL -->
+<section>
+
+    <div class="section-title">
+        <h2>💡 Contoh Soal</h2>
+    </div>
+
+    <div class="reaction">
+
+        <h3>Soal:</h3>
+
+        <p>
+            Tentukan rumus molekul alkana yang memiliki 5 atom karbon.
+        </p>
+
+        <div class="equation">
+            CₙH₂ₙ₊₂
+        </div>
+
+        <p>
+            n = 5
+        </p>
+
+        <p>
+            H = 2(5) + 2 = 12
+        </p>
+
+        <div class="equation">
+            C₅H₁₂
+        </div>
+
+        <p>
+            Jadi, rumus molekulnya adalah <b>C₅H₁₂</b>
+            atau pentana.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- KUIS -->
+<section id="kuis">
+
+    <div class="section-title">
+        <h2>🎯 Kuis Alkana</h2>
+        <p>Uji pemahamanmu</p>
+    </div>
+
+    <div class="quiz">
+
+        <!-- SOAL 1 -->
+        <div class="question">
+
+            <h3>1. Apa rumus umum alkana?</h3>
+
+            <label class="option">
+                <input type="radio" name="q1" value="A">
+                CₙH₂ₙ
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q1" value="B">
+                CₙH₂ₙ₊₂
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q1" value="C">
+                CₙH₂ₙ₋₂
+            </label>
+
+        </div>
+
+
+        <!-- SOAL 2 -->
+        <div class="question">
+
+            <h3>2. Apa nama C₄H₁₀?</h3>
+
+            <label class="option">
+                <input type="radio" name="q2" value="A">
+                Propana
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q2" value="B">
+                Butana
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q2" value="C">
+                Pentana
+            </label>
+
+        </div>
+
+
+        <!-- SOAL 3 -->
+        <div class="question">
+
+            <h3>3. Berapa jumlah atom hidrogen pada C₃H₈?</h3>
+
+            <label class="option">
+                <input type="radio" name="q3" value="A">
+                6
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q3" value="B">
+                8
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q3" value="C">
+                10
+            </label>
+
+        </div>
+
+
+        <!-- SOAL 4 -->
+        <div class="question">
+
+            <h3>4. C₅H₁₂ disebut...</h3>
+
+            <label class="option">
+                <input type="radio" name="q4" value="A">
+                Pentana
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q4" value="B">
+                Heksana
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q4" value="C">
+                Butana
+            </label>
+
+        </div>
+
+
+        <!-- SOAL 5 -->
+        <div class="question">
+
+            <h3>5. Hasil pembakaran sempurna alkana adalah...</h3>
+
+            <label class="option">
+                <input type="radio" name="q5" value="A">
+                CO₂ dan H₂O
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q5" value="B">
+                O₂ dan H₂
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q5" value="C">
+                C dan H₂
+            </label>
+
+        </div>
+
+
+        <button onclick="cekKuis()">
+            Periksa Jawaban
+        </button>
+
+        <div id="hasil"></div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <h3>⚗️ Kimia Alkana</h3>
+
+    <p>
+        Media pembelajaran Kimia tentang hidrokarbon alkana.
+    </p>
+
+    <p>
+        © 2026 - Website Pembelajaran Kimia
+    </p>
+
+</footer>
+
+
+<script>
+
+/* KUIS */
+
+function cekKuis() {
+
+    const jawaban = {
+        q1: "B",
+        q2: "B",
+        q3: "B",
+        q4: "A",
+        q5: "A"
+    };
+
+    let skor = 0;
+
+    for (let soal in jawaban) {
+
+        const pilihan = document.querySelector(
+            'input[name="' + soal + '"]:checked'
+        );
+
+        if (pilihan && pilihan.value === jawaban[soal]) {
+            skor++;
+        }
+    }
+
+    const nilai = skor * 20;
+
+    let pesan = "";
+
+    if (nilai === 100) {
+        pesan = "🏆 Sempurna! Kamu sangat memahami materi alkana.";
+    } 
+    else if (nilai >= 80) {
+        pesan = "🎉 Bagus! Pemahamanmu tentang alkana sudah baik.";
+    } 
+    else if (nilai >= 60) {
+        pesan = "👍 Lumayan! Coba pelajari kembali beberapa materi.";
+    } 
+    else {
+        pesan = "📚 Jangan menyerah! Pelajari materi lalu coba lagi.";
+    }
+
+    document.getElementById("hasil").innerHTML =
+        "Skor kamu: " + nilai + "/100<br>" + pesan;
+}
+
+
+/* EFEK NAVBAR */
+
+window.addEventListener("scroll", function() {
+
+    const nav = document.querySelector("nav");
+
+    if (window.scrollY > 100) {
+        nav.style.boxShadow = "0 5px 20px rgba(0,0,0,.2)";
+    } else {
+        nav.style.boxShadow = "none";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
